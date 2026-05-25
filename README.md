@@ -2,6 +2,9 @@
 
 FastAPI service that accepts a CSV of hospitals, creates them in the Hospital Directory API concurrently, and activates the whole batch once done. Jobs run in the background so uploads return immediately with a job ID you can poll.
 
+**Live demo**: https://hospital-bulk-api-wz3m.onrender.com — try `/docs` for the Swagger UI.
+*Hosted on Render's free tier; the instance sleeps after 15 min of idle and the first request after that cold-starts in ~30 seconds.*
+
 ## Running locally
 
 ```bash
@@ -38,13 +41,13 @@ General Hospital,123 Main St,555-1234
 City Clinic,456 Oak Ave,
 ```
 
-## Job statuses
+## Job lifecycle
 
-`pending → processing → activating → completed / partial / failed`
+![Job lifecycle](docs/lifecycle.png)
 
 - `completed` — all hospitals created and batch activated
 - `partial` — some hospitals failed; use `/resume` to retry them
-- `failed` — all hospitals failed
+- `failed` — all hospitals failed (resume still available)
 
 ## Tests
 
