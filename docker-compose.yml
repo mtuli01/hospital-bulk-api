@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - HOSPITAL_API_URL=https://hospital-directory.onrender.com
+      - SEMAPHORE_LIMIT=10
+      - MAX_CSV_ROWS=20
