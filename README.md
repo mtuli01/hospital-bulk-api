@@ -13,13 +13,13 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Docs at http://localhost:8000/docs.
-
-## Running with Docker
+Or with Docker:
 
 ```bash
 docker compose up --build
 ```
+
+Once running, the interactive Swagger UI is available at [http://localhost:8000/docs](http://localhost:8000/docs).
 
 ## API
 
